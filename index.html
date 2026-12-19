@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape From Portugal</title>
+<meta name="description" content="Escape From Portugal: post-rock cinematográfico vindo de 2039. Cineconcertos, a banda sonora de um filme que não existe, e o universo do Dragão, da Hacker 015 e da Z.E.">
+<meta property="og:title" content="Escape From Portugal">
+<meta property="og:description" content="Cinema e post-rock ao vivo, vindos diretamente de 2039.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#0a0f0e">
+<link rel="icon" href="img/efp-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Horizon;src:url(fonts/Horizon-Bold.otf) format('opentype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Horizon Outlined';src:url(fonts/Horizon-Outlined.otf) format('opentype');font-display:swap}
+:root{color-scheme:dark;--bg:#0a0f0e;--bg2:#0d1513;--panel:#111a18;--line:#2a3a35;--ink:#efe4cf;--mute:#9caca4;--amber:#f0a040;--amber2:#ffcf8a;--teal:#4fb9a6;--teal2:#a6e3d6;--rust:#c4542c;--cream:#fff6e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.55}
+img{max-width:100%}
+a{color:var(--amber2)}
+h1,h2{font-family:Horizon,Archivo,sans-serif;font-weight:900;line-height:1.02;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,6vw,48px)}
+h3,.lab{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;margin:0}
+h3{font-size:22px;line-height:1.1}.lab{font-size:14px;line-height:1.2;letter-spacing:.03em}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.alt{background:var(--bg2)}
+.wrap{max-width:1180px;margin:0 auto}
+.intro{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.lead{font-size:clamp(19px,2.4vw,24px);line-height:1.45;max-width:46ch;margin:16px 0 0}
+.kick{color:var(--teal2);margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--amber);color:var(--amber2);background:transparent;font:800 14px/1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--amber);color:#1a1206}
+.btn.ghost{border-color:var(--line);color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+section[data-tab]{display:none}section[data-tab].on{display:block}
+body:not([data-t=inicio]) .hero{display:none}
+.sub{margin-top:clamp(36px,5vw,56px)}
+.dd{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.015)}
+.dd+.dd{margin-top:10px}
+.dd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;min-height:52px}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary h3{color:var(--teal2);font-size:clamp(17px,2.2vw,20px)}
+.dd>summary span{color:var(--amber);font-weight:800;font-size:20px;transition:transform .2s}
+.dd[open]>summary span{transform:rotate(45deg)}
+.ddb{padding:0 18px 18px}
+.ulist{padding-left:1.1em;margin:0;max-width:68ch}.ulist li{margin:8px 0}.ulist li::marker{color:var(--amber)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero + nav */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,14,.15) 0%,rgba(10,15,14,.1) 40%,rgba(10,15,14,.85) 78%,var(--bg) 100%),radial-gradient(120% 80% at 50% 40%,transparent 50%,rgba(0,0,0,.55))}
+.hero .in{padding:0 max(5vw,16px) clamp(28px,5vw,56px);max-width:1180px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(46px,11vw,128px);color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.4),0 0 40px rgba(240,160,64,.25)}
+.hero .tag{margin:14px 0 0;font-size:clamp(17px,2.4vw,22px);max-width:36ch}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid rgba(240,160,64,.55);background:rgba(10,15,14,.6);color:var(--amber2);padding:6px 10px;border-radius:3px}
+.chip.t{border-color:rgba(79,185,166,.6);color:var(--teal2)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(10,15,14,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,12px);max-width:1180px;margin:0 auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-radius:3px}
+.nav a:hover{color:var(--amber2);background:var(--panel)}
+.nav a[aria-current]{color:var(--amber2);background:var(--panel);box-shadow:inset 0 -2px 0 var(--amber)}
+.nav a.brand{padding-right:16px}.nav a.brand[aria-current]{background:none;box-shadow:none}
+
+/* gigs */
+.ag{margin-top:24px;overflow:hidden}
+.ag .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1a2622,#121b18)}
+.ag .bar .lab{color:var(--teal2)}
+.gig{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px dashed #22312d;color:var(--ink);text-decoration:none}
+.gig:last-child{border-bottom:0}
+.gig .d{text-align:center;border:1px solid var(--amber);border-radius:4px;padding:6px 0}
+.gig .d b{display:block;font:900 26px/1 Horizon,Archivo,sans-serif;color:var(--amber2)}
+.gig .d span{font:800 12px/1.2 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--amber)}
+.gig p{margin:0}.gig .k{color:var(--teal2);font-size:13px}.gig small{color:var(--mute);display:block}
+.gig .x{color:var(--amber2)}
+.gig .map{display:inline-block;margin-top:4px;font-size:13px;color:var(--teal2);text-decoration:underline;text-decoration-color:rgba(79,185,166,.4);text-underline-offset:3px}
+.gig.past .d{border-color:var(--line)}.gig.past .d b,.gig.past .d span{color:var(--mute)}
+.empty{padding:28px 18px;text-align:center;color:var(--mute)}
+
+/* home */
+.home{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:26px}
+.tile{padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+.tile b{font:800 20px/1.15 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--amber2)}
+.tile p{margin:0;color:var(--mute)}
+.tile.img{padding:0;overflow:hidden}.tile.img img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}.tile.img div{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px}
+.tiles{display:grid;gap:14px}
+@media(max-width:760px){.home{grid-template-columns:1fr}}
+
+/* story / film */
+.story p{max-width:66ch;margin:0 0 14px}
+.locs{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 18px;margin:0}.locs dt{font-weight:800;color:var(--amber2)}.locs dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.locs{grid-template-columns:1fr;gap:2px}.locs dd{margin-bottom:10px}}
+.chars{display:grid;gap:10px}
+.chars details{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.chars summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;min-height:56px}
+.chars summary::-webkit-details-marker{display:none}
+.chars summary h3{color:var(--ink)}.chars summary h3 small{display:block;margin-top:4px;font:600 14px/1.2 Archivo,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0}
+.chars summary>span[aria-hidden]{color:var(--amber);font-weight:800;transition:transform .2s}
+.chars details[open] summary>span[aria-hidden]{transform:rotate(45deg)}
+.cbody{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:0 18px 18px}
+.ph{aspect-ratio:3/4;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.cbody p{margin:0 0 12px}
+.afields{margin:0;display:grid;gap:4px}.afields dt{font-weight:800;color:var(--amber2);margin-top:8px}.afields dt:first-child{margin-top:0}.afields dd{margin:0;color:var(--mute);line-height:1.5}
+@media(max-width:600px){.cbody{grid-template-columns:1fr}.ph{max-width:240px;width:100%;margin:0 auto}}
+.spoil{border-color:rgba(196,84,44,.5)}.spoil>summary h3{color:#ffb39a}
+.cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:22px}
+.cast figure{margin:0}.cast img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.cast figcaption{font-size:14px;margin-top:6px;line-height:1.3}.cast figcaption b{display:block;font:800 15px/1.2 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--ink)}.cast figcaption span{color:var(--mute)}
+@media(max-width:900px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:18px;scrollbar-color:var(--line) transparent}
+.gal img{flex:none;width:min(78vw,420px);aspect-ratio:5/4;object-fit:cover;scroll-snap-align:start;border:1px solid var(--line);border-radius:6px}
+
+/* music */
+.alb{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+.alb img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.alb h3{font-size:clamp(22px,3vw,30px);color:var(--cream)}
+.tracks{columns:2;column-gap:32px;padding-left:28px;margin:18px 0 0}.tracks li{break-inside:avoid;padding:3px 0}.tracks li::marker{color:var(--amber);font-weight:700}
+@media(max-width:760px){.alb{grid-template-columns:1fr}.tracks{columns:1}}
+
+/* band */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:26px}
+.duo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts>div{padding:18px}.facts b{display:block;font:800 17px/1.2 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--amber2);margin-bottom:8px}.facts p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+
+/* cineconcerto */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.why>div{padding:18px}.why b{display:block;font:800 17px/1.2 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--amber2);margin-bottom:8px}.why p{margin:0;color:var(--mute);font-size:15px}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 0;max-width:560px}.ficha dt{font:800 14px/1.6 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--teal2)}.ficha dd{margin:0}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+
+/* links */
+.lks{display:grid;gap:10px;max-width:560px;margin-top:24px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:64px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-decoration:none}
+.lk:hover{border-color:var(--amber)}
+.lk.main{border-color:var(--amber);background:linear-gradient(180deg,#22190d,#161109)}
+.lk span{flex:1}.lk b{display:block;font:800 18px/1.2 Archivo;font-stretch:75%;text-transform:uppercase}.lk small{color:var(--mute)}
+.lk i{font-style:normal;color:var(--amber);font-weight:800;font-size:20px}
+.lk.off{opacity:.55}.lk.off i{font-size:12px;text-transform:uppercase}
+.mail{display:block;margin-top:24px;max-width:560px;padding:16px 18px;border:1px dashed var(--line);border-radius:6px;text-decoration:none;color:var(--ink)}
+.mail b{display:block;font:800 15px Archivo;font-stretch:75%;text-transform:uppercase;color:var(--teal2)}
+
+/* banda */
+.bh{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.bh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;z-index:-2}
+.bh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,14,.92) 0%,rgba(10,15,14,.55) 45%,transparent 75%),linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
+.bh .in{padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:1180px;width:100%;margin:0 auto}
+.bh .lead{max-width:30ch}
+@media(max-width:760px){.bh::before{background:linear-gradient(180deg,rgba(10,15,14,.1) 30%,rgba(10,15,14,.85) 72%,var(--bg) 100%)}.bh img{object-position:50% 30%}}
+.worlds{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.worlds>*{padding:26px 28px;display:flex;flex-direction:column;gap:8px}
+.worlds h3{font:900 clamp(22px,3vw,30px)/1.05 Horizon,Archivo,sans-serif;text-transform:none;color:var(--cream)}
+.worlds p{margin:0;color:var(--mute)}.worlds .kick{margin:0;color:var(--amber2)}
+.w1{background:linear-gradient(180deg,rgba(240,160,64,.10),transparent 70%),var(--panel)}
+.w2{background:linear-gradient(180deg,rgba(79,185,166,.12),transparent 70%),#0f1816;border-left:1px solid var(--line);color:var(--ink);text-decoration:none}
+.w2 .kick{color:var(--teal2)!important}.w2:hover .more{color:var(--amber2)}
+.mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.mini img{display:block;width:100%;aspect-ratio:1;object-fit:contain;object-position:50% 100%;border-radius:50%;border:1px solid var(--line);background:#e4e4e2}
+.more{color:var(--teal2);margin-top:6px}
+@media(max-width:760px){.worlds{grid-template-columns:1fr}.w2{border-left:0;border-top:1px solid var(--line)}.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}
+.pill>div{border-left:3px solid var(--amber);padding:4px 0 4px 18px}.pill>div:nth-child(2){border-color:var(--teal)}.pill>div:nth-child(3){border-color:var(--rust)}
+.pill b{display:block;font:900 clamp(19px,2.2vw,23px)/1.1 Horizon,Archivo,sans-serif;color:var(--cream)}
+.pill p{margin:8px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.pill{grid-template-columns:1fr;gap:20px}}
+/* ao vivo */
+.fmt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.fmt>.panel{overflow:hidden;display:flex;flex-direction:column}
+.fmt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.fmt>.panel>div{padding:20px 22px 22px}
+.fmt h3{font:900 clamp(22px,3vw,28px)/1.05 Horizon,Archivo,sans-serif;text-transform:none;color:var(--cream)}
+.fmt .kick{margin:0 0 6px}.fmt p{color:var(--mute);margin:10px 0 0}
+.fmt .ficha{margin-top:16px;grid-template-columns:auto 1fr}
+@media(max-width:760px){.fmt{grid-template-columns:1fr}}
+.venues{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.vn{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.vn img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vn figcaption{padding:12px 14px}.vn b{display:block;font:800 16px/1.2 Archivo;font-stretch:75%;text-transform:uppercase}
+.vn span{display:block;color:var(--mute);font-size:14px}.vn span.lab{color:var(--teal2);font-size:12px;margin-top:4px}
+
+.retro{position:relative;margin-top:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);min-height:340px;display:grid;align-items:end;isolation:isolate}
+.retro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.retro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,14,.94) 0%,rgba(10,15,14,.75) 45%,rgba(10,15,14,.2) 100%)}
+.retro .in{padding:clamp(24px,4vw,44px);max-width:620px}
+.retro h3{font:900 clamp(26px,4vw,42px)/1.02 Horizon,Archivo,sans-serif;text-transform:none;color:var(--cream);text-shadow:0 0 30px rgba(240,160,64,.3)}
+.retro p{color:var(--ink);margin:12px 0 0;font-size:17px}.retro .kick{margin:0 0 8px;color:var(--amber2)}
+@media(max-width:760px){.retro::before{background:linear-gradient(180deg,rgba(10,15,14,.3) 0%,rgba(10,15,14,.92) 55%)}.retro{min-height:420px}}
+.pill.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.pill.two{grid-template-columns:1fr}}
+.soon .ph2{position:relative}.soon .ph2 img{filter:grayscale(.6) brightness(.45)}
+.soon .ph2 span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(22px,3vw,30px);color:var(--amber2);letter-spacing:.12em}
+
+.film{background:#050807;border-block:1px solid #1d2a26;padding:22px 0;position:relative;margin:22px calc(50% - 50vw) 0}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 50% 50%,#1a2421 3px,transparent 3.5px) 0 0/22px 10px}
+.film::before{top:5px}.film::after{bottom:5px}
+.frames{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(5vw,18px);scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.fr{flex:none;width:min(78vw,420px);aspect-ratio:5/4;margin:0;scroll-snap-align:start;border-radius:3px;overflow:hidden;border:1px solid #23302c}
+.fr img{display:block;width:100%;height:100%;object-fit:cover}
+.act summary{justify-content:flex-start}.act summary h3{flex:1}
+.av{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:#efefef}
+.av img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.act summary h3 small em{font-style:normal;color:var(--amber2)}
+.abody{padding:0 18px 18px 96px}
+@media(max-width:600px){.abody{padding-left:18px}}
+
+footer{padding:36px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{width:72px;height:auto;display:block}
+</style>
+</head>
+<body data-t="inicio">
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="O Dragão num estádio às escuras, a olhar para as luzes" style="object-position:58% 30%">
+  <div class="in">
+    <p class="lab kick">Portugal, 2039</p>
+    <h1>Escape<br>From<br>Portugal</h1>
+    <p class="tag">Post-rock cinematográfico vindo de um universo retrofuturista, onde a banda real partilha o palco com o seu elenco digital.</p>
+    <div class="strip"><span class="chip lab">Cineconcerto</span><span class="chip lab t">Post-rock</span><span class="chip lab">2039</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Menu"><div class="scroll">
+  <a class="lab brand" href="#inicio" data-t="inicio" aria-label="EFP, início"><img src="img/efp-logo-branco.svg" alt="" width="64" height="16" style="display:block;width:64px;height:auto"></a>
+  <a class="lab" href="#inicio" data-t="inicio">Início</a>
+  <a class="lab" href="#concertos" data-t="concertos">Concertos</a>
+  <a class="lab" href="#filme" data-t="filme">O filme</a>
+  <a class="lab" href="#musica" data-t="musica">Música</a>
+  <a class="lab" href="#banda" data-t="banda">A banda</a>
+  <a class="lab" href="#aovivo" data-t="aovivo">Ao vivo</a>
+  <a class="lab" href="#links" data-t="links">Links</a>
+</div></nav>
+
+<main>
+<section class="band" data-tab="inicio"><div class="wrap">
+  <p class="lab kick">Bilhete para 2039</p>
+  <h2>Próximo concerto</h2>
+  <div class="ag panel"><div id="next"></div></div>
+  <div class="home">
+    <a class="tile img panel" href="#filme"><img src="img/stills/still-01.jpg" alt="Fotograma do filme do álbum 1" loading="lazy"><div><b>O filme</b><p>Portugal foi vendido ao Continente Central. O Dragão tem 24 horas para tirar o Dom Manuel do Palácio Nacional.</p></div></a>
+    <div class="tiles">
+      <a class="tile panel" href="#musica"><b>Ouve o álbum</b><p>Soundtrack to a Film That Doesn't Exist: 20 faixas escritas para o filme.</p></a>
+      <a class="tile panel" href="#aovivo"><b>Leva-nos à tua sala</b><p>O filme no ecrã e a banda sonora tocada ao vivo, cena a cena.</p></a>
+      <a class="tile panel" href="#links"><b>Segue-nos</b><p>Instagram, YouTube, TikTok, Spotify e Bandcamp.</p></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="concertos"><div class="wrap">
+  <h2>Concertos</h2>
+  <p class="intro">Onde nos podes ver. Os bilhetes, quando os há, estão no link de cada data.</p>
+  <div class="ag panel"><div class="bar"><span class="lab">Próximas datas</span></div><div id="fut"></div></div>
+  <div class="ag panel"><div class="bar"><span class="lab">Já passámos por</span></div><div id="past"></div></div>
+</div></section>
+
+<section class="band" data-tab="filme"><div class="wrap">
+  <p class="lab kick">Álbum 1 · o filme</p>
+  <h2>Escape From Portugal</h2>
+  <p class="lead">Portugal, 2039. O país foi vendido ao Continente Central, o português deu lugar ao centralês e a Z.E. vigia cada passo. Quando o líder da oposição fica a 24 horas de ser eutanasiado, a resistência chama o único homem capaz de o tirar do Palácio Nacional: o Dragão.</p>
+  <div class="film"><div class="frames" id="gal" tabindex="0" aria-label="Fotogramas do filme"></div></div>
+
+  <details class="dd sub" open><summary><h3>O mundo em 2039</h3><span aria-hidden="true">+</span></summary><div class="ddb story">
+    <p>2031. Com a crise, a União Portuguesa pede um novo resgate ao Comité do Continente Central (C.C.). A ajuda vem com condições duras: Portugal deixa de ser um país independente e é dividido em "territórios anexados". O Dr. Carlos, líder do Partido Bom, aceita, desde que fique como futuro líder do Comité.</p>
+    <p>O Sul vira destino de férias da elite do C.C., o Norte mina lítio, a costa central é zona de testes nucleares. As empresas nacionais são trocadas por corporações centrais, a cultura passa a ser só central (o Museu do Holocausto Central, a McBifana) e o português dá lugar ao "centralês". As cidades mudam de nome: Fahtimah, Guix, Lizbon, Lix. Só o futebol sobra da identidade portuguesa.</p>
+    <p>Sair do país só nos comboios centrais, com licenças que demoram meses e raramente saem sem cunhas. Em 2039, o Partido Bom é um regime totalitário que vigia tudo através da Z.E. (Zona de Estabilidade), um sistema que o povo é obrigado a desenvolver em troca de comida, saúde e segurança. Pelas ruas, cartazes: "Seja já um robot do Estado!"</p>
+  </div></details>
+
+  <details class="dd"><summary><h3>Personagens</h3><span aria-hidden="true">+</span></summary><div class="ddb"><div class="chars" id="chars"></div></div></details>
+
+  <details class="dd"><summary><h3>Locais</h3><span aria-hidden="true">+</span></summary><div class="ddb">
+    <dl class="locs">
+      <dt>Guix</dt><dd>Guimarães reinventada: ruínas da cidade medieval feitas esconderijo da resistência, muralhas antigas e drones de vigilância.</dd>
+      <dt>Leirix</dt><dd>A região de Leiria: florestas, montes e aldeias devastados por tempestades de fogo nucleares.</dd>
+      <dt>Fahtimah</dt><dd>Fátima, antes um lugar espiritual, agora uma sombra decadente de si própria.</dd>
+      <dt>Lizbon</dt><dd>A capital, hoje um terreno baldio cheio de drones e cinza.</dd>
+      <dt>Palácio Nacional</dt><dd>Antes o coração do país, agora uma fortaleza de corrupção e poder.</dd>
+      <dt>Túnel secreto</dt><dd>Passagem subterrânea, alegadamente paga com dinheiro do Fundo 2050, de Fahtimah ao novo Palácio Nacional.</dd>
+      <dt>Ponte da Unidade</dt><dd>A Ponte 25 de Abril renomeada, um ato de revisionismo que apaga a memória da revolução.</dd>
+      <dt>Comboios Centrais</dt><dd>A rede que liga os territórios do C.C.: símbolo de controlo e de desligamento.</dd>
+      <dt>Museu do Holocausto Central</dt><dd>Edifício frio e monumental em Lisboa, símbolo da cultura centralesa imposta.</dd>
+      <dt>Spanya</dt><dd>A nação vizinha, distante mas sempre presente, uma sombra silenciosa sobre Portugal.</dd>
+    </dl>
+  </div></details>
+
+  <details class="dd spoil"><summary><h3>A história completa · spoilers</h3><span aria-hidden="true">+</span></summary><div class="ddb story">
+    <p>Para manter a fachada, a Z.E. "elege" o Dr. Carlos contra o Dom Manuel, líder do Partido Mau, que é preso no Palácio Nacional mal entra na Assembleia.</p>
+    <p>Em Guix, a Bad Rebellion descobre que o Dom Manuel vai ser eutanasiado em 24 horas e chama o Dragão, ex-militar exilado na Córsega, que aceita voltar em troca da nacionalidade. Com a ajuda da Hacker 015 e do velho amigo Sgt. Amaral, entra clandestino num comboio central. Os Z.E. Bots atacam o esconderijo, o Dragão atravessa Leirix a arder, chega a Fahtimah ("Fahtimah is under construction") e entra no Palácio por um túnel secreto, onde descobre funcionários que afinal são robots.</p>
+    <p>Encontra o Dom Manuel deitado a comer cajus. É apanhado e obrigado a jogar à bola contra a equipa do Partido Bom; a 015 apaga as luzes do estádio e ele foge com a bola nas mãos, pela baliza. Na fuga, os Z.E. Bots param a olhar para uma aparição divina no céu. Atravessam a Ponte da Unidade (a antiga 25 de Abril) rumo à fronteira de Spanya. Na estação, o Amaral trai-o: "Nunca confies num português." A 015 enfrenta-o, desafiando a gravidade, e revela que não é humana: "Os meus irmãos chamam-me Lúcia."</p>
+    <p>Já com a Bad Rebellion, o Dragão percebe que o plano nunca foi devolver a identidade portuguesa, mas usar a Z.E. para mandar no país, tal como o Partido Bom. Com os códigos da hacker na mão, sabe que destruir a Z.E. apaga também as últimas memórias de Portugal. Respira fundo e ativa os códigos. O velho mundo cai em silêncio e abre caminho a um futuro desconhecido.</p>
+  </div></details>
+
+  <div class="sub">
+    <p class="lab kick">O elenco</p>
+    <h2>Os atores</h2>
+    <p class="intro">Um elenco fixo de atores digitais: em cada álbum ou filme fazem papéis diferentes. Estes são eles fora do ecrã.</p>
+    <div class="chars" id="actors" style="margin-top:22px"></div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="musica"><div class="wrap">
+  <h2>Música</h2>
+  <div class="alb">
+    <img src="img/capa.jpg" alt="Capa do álbum Soundtrack to a Film That Doesn't Exist" loading="lazy">
+    <div>
+      <p class="lab kick">Álbum 1</p>
+      <h3>Soundtrack to a Film That Doesn't Exist</h3>
+      <p class="intro">20 faixas, uma hora de música escrita para o filme. Em disco conta a história sem imagens; na sala ganha corpo com elas.</p>
+      <div class="btns" id="ouvir"></div>
+      <ol class="tracks">
+        <li>Prologue</li><li>EFP (Main Titles)</li><li>Z.E. Bots</li><li>A Gente Está Felix</li><li>Dragon's Mission | First Attack!</li><li>Forest Fires</li><li>McBifana | From Guix to Leirix</li><li>"Fahtimah Is Under Construction"</li><li>Seja Já Um Robot do Estado! (Jingle)</li><li>Hacker 015's Theme</li><li>Good Party's Theme</li><li>For God, Country and Something Else…</li><li>President(e)-Castanha-Caju</li><li>Infiltrating the Palace</li><li>Alarms (Warning Warning)</li><li>The Great Escape</li><li>Divine Apparition</li><li>Sgt. Amaral's Betrayal</li><li>The Final Battle!</li><li>End Credits</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section data-tab="banda">
+  <div class="bh">
+    <img src="img/banda.jpg" alt="Os Escape From Portugal em dupla exposição">
+    <div class="in"><p class="lab kick">Post-rock · Portugal</p><h2>A banda</h2>
+    <p class="lead">Uma banda de post-rock que explora várias vertentes sonoras dentro do género, sempre no mesmo universo visual e narrativo.</p></div>
+  </div>
+  <div class="band" style="padding-top:clamp(30px,4vw,56px)"><div class="wrap">
+    <div class="worlds">
+      <div class="w1"><p class="lab kick">No palco</p><h3>A banda real</h3><p>Post-rock alternativo e experimental: guitarra, baixo e bateria, com sintetizadores por trás. Ao vivo, o primeiro álbum é um cineconcerto, com o filme projetado enquanto tocamos a banda sonora.</p></div>
+      <a class="w2" href="#filme"><p class="lab kick">No ecrã</p><h3>O elenco digital</h3><p>Seis atores que vivem em 2039. Em cada história fazem um papel diferente.</p><div class="mini" id="mini"></div><span class="lab more">Conhecer o elenco ›</span></a>
+    </div>
+    <div class="retro">
+      <img src="img/stills/still-02.jpg" alt="" loading="lazy">
+      <div class="in"><p class="lab kick">Retrofuturo</p>
+      <h3>O futuro que nunca chegou</h3>
+      <p>O nosso 2039 é o futuro como os filmes dos anos 80 o sonhavam: posters pintados à mão, néons, robots e ecrãs a brilhar no escuro. Uma visão do amanhã com o charme do passado, contada com post-rock.</p></div>
+    </div>
+    <div class="pill two">
+      <div><b>2039</b><p>A história e as personagens vivem numa linha temporal paralela à nossa.</p></div>
+      <div><b>Dois mundos</b><p>A banda real no palco e a virtual no ecrã, lado a lado.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band" data-tab="aovivo"><div class="wrap">
+  <p class="lab kick">Para salas, bares e festivais</p>
+  <h2>Ao vivo</h2>
+  <p class="lead">Cada concerto é pensado para a sala que nos recebe. Hoje levamos o cineconcerto; um novo espetáculo está a caminho.</p>
+  <div class="fmt">
+    <div class="panel"><img src="img/stills/still-01.jpg" alt="Fotograma do filme" loading="lazy"><div><p class="lab kick">Formato</p><h3>Cineconcerto</h3><p>O filme do álbum projetado enquanto a banda toca a banda sonora ao vivo, cena a cena. Uma noite entre o cinema e a música.</p><dl class="ficha"><dt>Precisa de</dt><dd>Projeção + som de concerto</dd><dt>Para</dt><dd>Auditórios, cineteatros, centros culturais, bares e festivais</dd></dl></div></div>
+    <div class="panel soon"><div class="ph2"><img src="img/stills/still-06.jpg" alt="" loading="lazy"><span class="lab">Em breve</span></div><div><p class="lab kick">Formato</p><h3>Novo espetáculo</h3><p>Estamos a preparar uma nova forma de nos verem ao vivo. Mais novidades em breve.</p><a class="btn ghost" style="margin-top:16px" href="https://www.instagram.com/escapefromportugal/" target="_blank" rel="noopener">Acompanha no Instagram</a></div></div>
+  </div>
+  <div class="pill">
+    <div><b>Promoção pronta</b><p>Cada data chega com cartaz, stories e cartaz A3 feitos no nosso universo, para a sala divulgar sem trabalho extra.</p></div>
+    <div><b>Uma história inteira</b><p>O filme conta uma história do princípio ao fim, com a música a acompanhar cada cena.</p></div>
+    <div><b>Para todos</b><p>Chama quem vem pela música e quem vem pelo cinema e pela história.</p></div>
+  </div>
+  <h3 class="sub" style="color:var(--teal2)">Já passámos por</h3>
+  <div class="venues" id="venues"></div>
+  <div class="panel" style="padding:22px;margin-top:28px;max-width:640px">
+    <h3 style="color:var(--amber2)">Levar-nos à tua sala</h3>
+    <p class="intro" style="margin-top:8px">Diz-nos a sala e as datas possíveis. Respondemos com disponibilidade, necessidades técnicas e condições.</p>
+    <div class="btns" id="contratar"></div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="links"><div class="wrap">
+  <h2>Links</h2>
+  <div class="lks" id="lks"></div>
+  <div id="mail"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="img/efp-logo-branco.svg" alt="EFP"><span>Escape From Portugal · Portugal, 2039</span></div></footer>
+
+<script>
+/* ======== EDITAR AQUI ========
+   Concertos: {d:"AAAA-MM-DD", hora:"21h30", formato:"Cineconcerto", sala:"", local:"", morada:"", com:"", bilhetes:"https://..."}
+   A morada abre no mapa. "img" é a imagem do cartão em "Ao vivo › Já passámos por".
+   Os concertos passam sozinhos para "Já passámos por" depois da data. */
+const concertos=[
+ {d:"2027-02-06",hora:"21h30",formato:"Cineconcerto",sala:"Casa do Artista Amador",local:"Louro, Vila Nova de Famalicão",morada:"Rua Ernesto A. Carvalho",com:"Presunto Inocente · Insane Slave",bilhetes:""},
+ {d:"2026-11-21",hora:"17h00",formato:"Cineconcerto",sala:"A Filantrópica",img:"img/filantropica.jpg",local:"Póvoa de Varzim",morada:"R. da Lapa 1",com:"",bilhetes:""},
+ {d:"2026-06-12",hora:"21h30",formato:"Concerto",sala:"O Pátio Café",img:"img/patio.jpg",local:"Vila do Conde",morada:"Praça Varandas do Ave 106",com:"",bilhetes:""},
+ {d:"2026-04-18",hora:"22h00",formato:"Cineconcerto",sala:"Café Schmits",img:"img/schmits.jpg",local:"Póvoa de Varzim",morada:"Rua Serpa Pinto 93 R/C",com:"",bilhetes:""}
+];
+const links=[
+ {nome:"Ouve o álbum",sub:"Spotify · Soundtrack to a Film That Doesn't Exist",url:"https://open.spotify.com/album/0vZX17eXMhuimn2iXnshpU",main:true},
+ {nome:"YouTube",sub:"Videoclipes, Shorts e o cineconcerto",url:"https://www.youtube.com/@escapefromportugal"},
+ {nome:"Instagram",sub:"@escapefromportugal",url:"https://www.instagram.com/escapefromportugal/"},
+ {nome:"TikTok",sub:"@escapefromportugal",url:"https://www.tiktok.com/@escapefromportugal"},
+ {nome:"Bandcamp",sub:"Álbum e merch",url:"https://escapefromportugal.bandcamp.com"},
+ {nome:"Facebook",sub:"Eventos dos concertos",url:"https://www.facebook.com/share/1ASqopw6NX/"}
+];
+const email="escapefromportugal@gmail.com";
+/* ======== FIM ======== */
+
+const DATA={"actors": [{"a": "Gonçalo Sá", "p": "Dragão", "img": "img/elenco/goncalo-sa.jpg", "f": [["Quem é", "36 anos, da Póvoa de Varzim, filho e neto de pescadores. Antes de ser ator foi duplo em filmes de ação e ainda faz as próprias cenas de luta."], ["Personalidade", "Calmo, de poucas palavras e muito físico. Humor seco, quase sem expressão. Leal até ao fim: não deixa ninguém para trás, nem no set."], ["Nas redes", "Pouco ativo e sem paciência para selfies. Treinos às 6 da manhã, o mar, o bacalhau da mãe ao domingo. O rosário na mão é uma tatuagem verdadeira, em homenagem à avó."], ["No elenco", "É o irmão mais velho do grupo. Discute futebol com o Duarte e toma conta da Leonor como se fosse irmã dele."]]}, {"a": "Leonor Vidal", "p": "Hacker 015", "img": "img/elenco/leonor-vidal.jpg", "f": [["Quem é", "27 anos, de Lisboa (Arroios). Vem do teatro independente e da dança contemporânea; este foi o primeiro grande papel no ecrã."], ["Personalidade", "Intensa, irónica e muito curiosa. Guarda a vida pessoal a sete chaves, o que só aumenta o mistério. Joga xadrez online até às tantas."], ["Nas redes", "Pouco e enigmático: fotos de película, stories sem mostrar a cara, memes de nerd. Os fãs passam o tempo a tentar decifrá-la."], ["No elenco", "A mais nova, mas quem manda nas piadas. Tem uma rivalidade fingida com o Vicente e é a única que consegue fazer o Francisco rir no set."]]}, {"a": "Vicente Lobo", "p": "Líder da Rebelião", "img": "img/elenco/vicente-lobo.jpg", "f": [["Quem é", "41 anos, do Porto. Foi vocalista de uma banda de rock antes de chegar ao cinema e ainda tem jeito de quem sobe a um palco."], ["Personalidade", "Carismático, sorriso fácil, convencido de que consegue convencer qualquer pessoa de qualquer coisa. Mais idealista na vida real do que a personagem."], ["Nas redes", "O mais ativo do elenco: vídeos a falar para a câmara, opiniões sobre tudo, diretos à noite. Doente por futebol."], ["No elenco", "O \"líder\" também fora do ecrã: organiza os jantares e puxa pelo grupo. Discute com a Leonor por desporto."]]}, {"a": "Henrique Sarmento", "p": "Dom Manuel", "img": "img/elenco/henrique-sarmento.jpg", "f": [["Quem é", "68 anos, de Coimbra. Quarenta anos de teatro clássico, de Gil Vicente a Shakespeare; é o veterano do elenco."], ["Personalidade", "Um cavalheiro: calmo, culto e cheio de histórias. Distraído com tudo o que é tecnologia. Tem um vício confesso em cajus."], ["Nas redes", "É a filha que lhe gere a conta: poemas, receitas e momentos em que não percebe a câmara frontal. O \"avô da internet\"."], ["No elenco", "O avô do grupo. Todos lhe pedem conselhos e ele dá-os sempre em forma de história."]]}, {"a": "Francisco Teles", "p": "Dr. Carlos", "img": "img/elenco/francisco-teles.jpg", "f": [["Quem é", "52 anos, de Cascais. Foi advogado durante quinze anos e só depois se dedicou à representação. Leva os papéis muito a sério."], ["Personalidade", "Elegante, perfeccionista e reservado; à primeira parece frio. Quem o conhece diz que é o mais generoso do elenco. O vilão mais simpático da história."], ["Nas redes", "Feed impecável: fatos feitos à medida, vinho, livros. Quando tenta fazer um direto, corre mal, e os fãs adoram."], ["No elenco", "Faz de chefe sério do grupo e é o alvo preferido das partidas da Leonor e do Duarte."]]}, {"a": "Duarte Brandão", "p": "Sgt. Amaral", "img": "img/elenco/duarte-brandao.jpg", "f": [["Quem é", "48 anos, de Évora. Fez carreira militar antes de ser ator, por isso a postura de sargento sai-lhe natural."], ["Personalidade", "O palhaço do set: sorriso enorme, anedota para tudo, toda a gente gosta dele. Ironia das ironias: faz de traidor."], ["Nas redes", "Anedotas, pesca no Alqueva, churrascos e o cão dele. Os comentários estão sempre cheios de \"nunca confies num português\"."], ["No elenco", "Melhor amigo do Gonçalo dentro e fora do ecrã (o que torna a traição do Amaral ainda mais dolorosa). Faz a ponte entre todos."]]}], "chars": [{"n": "Dragão", "a": "Gonçalo Sá", "d": "Protagonista. Ex-militar, perto dos 35, musculado e cheio de cicatrizes, com um rosário tatuado no peito e na mão. Determinado, desenrascado e com princípios; craque em combate e sobrevivência. Exilado na Córsega depois de fugir à primeira prisão do Partido Bom, volta a Portugal para salvar o Dom Manuel.", "img": "img/personagens/dragao.jpg"}, {"n": "Hacker 015", "a": "Leonor Vidal", "d": "Aliada misteriosa. Idade desconhecida (parece ter uns 20 e poucos). Ágil e etérea, aparece e desaparece sem aviso. Enigmática, inteligente e fiel à missão: guia o Dragão pelo sistema Z.E. e ajuda-o a fugir às armadilhas. No fim revela que não é humana: \"Os meus irmãos chamam-me Lúcia.\"", "img": "img/personagens/hacker-015.jpg"}, {"n": "Líder da Rebelião", "a": "Vicente Lobo", "d": "Homem. Lidera a Bad Rebellion, em Guix: ex-militantes do Partido Mau, dissidentes e cidadãos comuns. Idealista mas pragmático, determinado mas oportunista. Diz lutar pela liberdade e pela identidade portuguesa, mas o plano é usar a Z.E. para controlar o país. É aliado e contraponto moral do Dragão.", "img": "img/personagens/lider.jpg"}, {"n": "Dom Manuel", "a": "Henrique Sarmento", "d": "Líder do Partido Mau e símbolo da resistência. Final dos 60, distinto, um pouco frágil, com uma autoridade serena; representa o Portugal antigo e a identidade nacional. Íntegro, inteligente e calmo sob pressão. Preso no Palácio Nacional e à beira da eutanásia, é o objetivo da missão do Dragão.", "img": "img/personagens/dom-manuel.jpg"}, {"n": "Dr. Carlos", "a": "Francisco Teles", "d": "Líder do Partido Bom e antagonista. Início dos 50, polido e carismático, sempre de fato impecável com uma insígnia discreta. Manipulador, ambicioso, frio e persuasivo; mestre da propaganda. Trocou a autonomia de Portugal por poder pessoal e controla a Z.E. e a perceção que o povo tem da realidade.", "img": "img/personagens/dr-carlos.jpg"}, {"n": "Sgt. Amaral", "a": "Duarte Brandão", "d": "Antigo camarada de armas do Dragão, agora funcionário dos comboios do Continente Central. Final dos 40, atarracado, de postura militar. Prático, cínico e imprevisível, dividido entre lealdade e sobrevivência. Ajuda o Dragão a chegar a Guix, mas acaba por traí-lo: \"Nunca confies num português.\"", "img": "img/personagens/sgt-amaral.jpg"}]};
+const $=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ok=u=>/^https:\/\//.test(u||'');
+const M=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const hoje=new Date().toISOString().slice(0,10);
+const fut=concertos.filter(x=>x.d>=hoje).sort((a,b)=>a.d.localeCompare(b.d));
+const past=concertos.filter(x=>x.d<hoje).sort((a,b)=>b.d.localeCompare(a.d));
+const gig=(x,p)=>{const[y,m,d]=x.d.split('-');const t=ok(x.bilhetes)&&!p;
+ const inner=`<div class="d"><b>${+d}</b><span>${M[+m-1]}${p?' '+y:''}</span></div><div><p class="k lab">${e(x.formato)}${x.hora?' · '+e(x.hora):''}</p><p><b>${e(x.sala)}</b></p>${x.local&&!x.morada?`<small>${e(x.local)}</small>`:''}${x.morada?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.sala+', '+x.morada+', '+x.local)}" target="_blank" rel="noopener">${e(x.morada)}, ${e(x.local)} ›</a>`:''}${x.com?`<small>Com ${e(x.com)}</small>`:''}</div>${t?`<a class="x lab btn" href="${e(x.bilhetes)}" target="_blank" rel="noopener">Bilhetes ›</a>`:'<span></span>'}`;
+ return `<div class="gig${p?' past':''}">${inner}</div>`};
+const none='<div class="empty">Novas datas em breve. Segue-nos no Instagram para saberes primeiro.</div>';
+$('next').innerHTML=fut.length?gig(fut[0]):none;
+$('fut').innerHTML=fut.length?fut.map(x=>gig(x)).join(''):none;
+$('past').innerHTML=past.length?past.map(x=>gig(x,1)).join(''):'<div class="empty">Ainda nada por aqui.</div>';
+
+const BG={'Gonçalo Sá':'#eceeef','Leonor Vidal':'#cfcfcd','Vicente Lobo':'#c7c7c6','Henrique Sarmento':'#e1e2e4','Francisco Teles':'#ebebea','Duarte Brandão':'#dcdbd6'};
+const ch=(n,sub,img,body)=>`<details><summary><h3>${e(n)}<small>${sub}</small></h3><span aria-hidden="true">+</span></summary><div class="cbody"><div class="ph"><img src="${e(img)}" alt="${e(n)}" loading="lazy"></div><div>${body}</div></div></details>`;
+$('chars').innerHTML=DATA.chars.map(c=>ch(c.n,'Interpretado por '+e(c.a),c.img,`<p>${e(c.d)}</p>`)).join('');
+$('actors').innerHTML=DATA.actors.map(a=>`<details class="act"><summary><span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span><h3>${e(a.a)}<small>como <em>${e(a.p)}</em></small></h3><span aria-hidden="true">+</span></summary><div class="abody"><dl class="afields">${a.f.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl></div></details>`).join('');
+
+const st=[1,2,3,4,5,6,7,8,9,10].map(i=>`<figure class="fr"><img src="img/stills/still-${String(i).padStart(2,'0')}.jpg" alt="Fotograma ${i} do filme" loading="lazy"></figure>`).join('');
+$('gal').innerHTML=st;
+
+const L=n=>links.find(l=>l.nome===n||l.nome.includes(n));
+$('ouvir').innerHTML=[['Spotify','Ouve o álbum'],['YouTube','YouTube'],['Bandcamp','Bandcamp']].map(([t,n],i)=>{const l=L(n);return ok(l&&l.url)?`<a class="btn${i?'':' fill'}" href="${e(l.url)}" target="_blank" rel="noopener">${t}</a>`:''}).join('');
+$('lks').innerHTML=links.map(l=>{const on=ok(l.url);return `<a class="lk${l.main?' main':''}${on?'':' off'}" ${on?`href="${e(l.url)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}><span><b>${e(l.nome)}</b><small>${e(l.sub)}</small></span><i>${on?'›':'em breve'}</i></a>`}).join('');
+$('mail').innerHTML=`<a class="mail" href="mailto:${e(email)}"><b>Escreve-nos</b><span>${e(email)}</span></a>`;
+$('contratar').innerHTML=`<a class="btn fill" href="mailto:${e(email)}?subject=${encodeURIComponent('Concerto Escape From Portugal')}">Escreve-nos</a><span style="align-self:center;color:var(--mute)">${e(email)}</span>`;
+
+$('mini').innerHTML=DATA.actors.map(a=>`<img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy" style="background:${BG[a.a]||'#e4e4e2'}">`).join('');
+$('venues').innerHTML=past.map(x=>{const[y,m,d]=x.d.split('-');return `<figure class="vn">${x.img?`<img src="${e(x.img)}" alt="" loading="lazy">`:''}<figcaption><b>${e(x.sala)}</b><span>${e(x.local)} · ${M[+m-1]} ${y}</span><span class="lab">${e(x.formato)}</span></figcaption></figure>`}).join('');
+
+const tabs=[...document.querySelectorAll('section[data-tab]')];
+function go(){let t=(location.hash||'#inicio').slice(1);if(t==='cineconcerto')t='aovivo';if(!tabs.some(s=>s.dataset.tab===t))t='inicio';
+ document.body.dataset.t=t;tabs.forEach(s=>s.classList.toggle('on',s.dataset.tab===t));
+ document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.t===t&&!a.classList.contains('brand'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const cur=document.querySelector('.nav a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});}
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});go();
+</script>
+</body>
+</html>
