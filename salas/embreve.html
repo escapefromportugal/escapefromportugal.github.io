@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape From Portugal · Próximas estreias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.soon{position:relative;min-height:calc(100vh - 55px);display:grid;align-items:center;overflow:hidden;isolation:isolate;padding:60px 0}
+.soon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2;filter:saturate(.85) brightness(.55)}
+.soon::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,14,.3),var(--bg) 92%)}
+.soon h1{font-size:clamp(40px,9vw,96px);color:#fff6e6}
+.soon .st{display:inline-block;margin-bottom:18px;color:var(--teal2);border:1px solid rgba(79,185,166,.6);padding:7px 12px;border-radius:3px}
+.blink{animation:b 1.6s steps(2) infinite}@keyframes b{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Espetáculos"><div class="in">
+  <a class="brand" href="index.html" aria-label="Escape From Portugal"><img src="img/efp-logo-branco.svg" alt="" width="72" height="18"></a>
+  <a class="t lab" href="index.html">Cineconcerto</a>
+  <a class="t lab" href="embreve.html" aria-current="page">Próximas estreias</a>
+</div></nav>
+<section class="soon">
+  <img src="img/foto.jpg" alt="">
+  <div class="wrap">
+    <span class="st lab"><span class="blink">●</span> Brevemente nesta sala</span>
+    <h1>Próximas estreias</h1>
+    <p class="lead">Novos espetáculos ao vivo em produção, pensados para outros tipos de sala. Os trailers chegam em breve.</p>
+    <div class="cta"><a class="btn main" href="mailto:escapefromportugal@gmail.com?subject=Novos%20formatos%20%E2%80%94%20Escape%20From%20Portugal">Avisem-me da estreia</a><a class="btn" href="index.html">Ver o cineconcerto</a></div>
+  </div>
+</section>
+<footer>Escape From Portugal</footer>
+</body>
+</html>

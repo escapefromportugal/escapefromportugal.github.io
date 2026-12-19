@@ -9,7 +9,8 @@
 <meta property="og:description" content="Cinema e post-rock ao vivo, vindos diretamente de 2039.">
 <meta property="og:image" content="og.jpg">
 <meta name="theme-color" content="#0a0f0e">
-<link rel="icon" href="img/efp-avatar.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/efp-avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -432,7 +433,7 @@ const L=n=>links.find(l=>l.nome===n||l.nome.includes(n));
 $('ouvir').innerHTML=[['Spotify','Ouve o álbum'],['YouTube','YouTube'],['Bandcamp','Bandcamp']].map(([t,n],i)=>{const l=L(n);return ok(l&&l.url)?`<a class="btn${i?'':' fill'}" href="${e(l.url)}" target="_blank" rel="noopener">${t}</a>`:''}).join('');
 $('lks').innerHTML=links.map(l=>{const on=ok(l.url);return `<a class="lk${l.main?' main':''}${on?'':' off'}" ${on?`href="${e(l.url)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}><span><b>${e(l.nome)}</b><small>${e(l.sub)}</small></span><i>${on?'›':'em breve'}</i></a>`}).join('');
 $('mail').innerHTML=`<a class="mail" href="mailto:${e(email)}"><b>Escreve-nos</b><span>${e(email)}</span></a>`;
-$('contratar').innerHTML=`<a class="btn fill" href="mailto:${e(email)}?subject=${encodeURIComponent('Concerto Escape From Portugal')}">Escreve-nos</a><span style="align-self:center;color:var(--mute)">${e(email)}</span>`;
+$('contratar').innerHTML=`<a class="btn fill" href="mailto:${e(email)}?subject=${encodeURIComponent('Concerto Escape From Portugal')}">Escreve-nos</a><a class="btn" href="salas/">Dossier para salas</a><span style="align-self:center;color:var(--mute)">${e(email)}</span>`;
 
 $('mini').innerHTML=DATA.actors.map(a=>`<img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy" style="background:${BG[a.a]||'#e4e4e2'}">`).join('');
 $('venues').innerHTML=past.map(x=>{const[y,m,d]=x.d.split('-');return `<figure class="vn">${x.img?`<img src="${e(x.img)}" alt="" loading="lazy">`:''}<figcaption><b>${e(x.sala)}</b><span>${e(x.local)} · ${M[+m-1]} ${y}</span><span class="lab">${e(x.formato)}</span></figcaption></figure>`}).join('');
