@@ -82,6 +82,7 @@ body:not([data-t=inicio]) .hero{display:none}
 .gig .d span{font:800 12px/1.2 Archivo;font-stretch:75%;text-transform:uppercase;color:var(--amber)}
 .gig p{margin:0}.gig .k{color:var(--teal2);font-size:13px}.gig small{color:var(--mute);display:block}
 .gig .x{color:var(--amber2)}
+.gig .bnd{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(240,160,64,.5);text-underline-offset:3px}.gig .bnd:hover{color:var(--amber2)}
 .gig .map{display:inline-block;margin-top:4px;font-size:13px;color:var(--teal2);text-decoration:underline;text-decoration-color:rgba(79,185,166,.4);text-underline-offset:3px}
 .gig.past .d{border-color:var(--line)}.gig.past .d b,.gig.past .d span{color:var(--mute)}
 .empty{padding:28px 18px;text-align:center;color:var(--mute)}
@@ -385,14 +386,14 @@ footer img{width:72px;height:auto;display:block}
 
 <script>
 /* ======== EDITAR AQUI ========
-   Concertos: {d:"AAAA-MM-DD", hora:"21h30", formato:"Cineconcerto", sala:"", local:"", morada:"", com:"", bilhetes:"https://..."}
+   Concertos: {d:"AAAA-MM-DD", hora:"21h30", formato:"Cineconcerto", sala:"", local:"", morada:"", com:[{nome:"",ig:""}], bilhetes:"https://..."}
    A morada abre no mapa. "img" é a imagem do cartão em "Ao vivo › Já passámos por".
    Os concertos passam sozinhos para "Já passámos por" depois da data. */
 const concertos=[
- {d:"2027-02-06",hora:"21h30",formato:"Cineconcerto",sala:"Casa do Artista Amador",local:"Louro, Vila Nova de Famalicão",morada:"Rua Ernesto A. Carvalho",com:"Presunto Inocente · Insane Slave",bilhetes:""},
- {d:"2026-11-21",hora:"17h00",formato:"Cineconcerto",sala:"A Filantrópica",img:"img/filantropica.jpg",local:"Póvoa de Varzim",morada:"R. da Lapa 1",com:"",bilhetes:""},
- {d:"2026-06-12",hora:"21h30",formato:"Concerto",sala:"O Pátio Café",img:"img/patio.jpg",local:"Vila do Conde",morada:"Praça Varandas do Ave 106",com:"",bilhetes:""},
- {d:"2026-04-18",hora:"22h00",formato:"Cineconcerto",sala:"Café Schmits",img:"img/schmits.jpg",local:"Póvoa de Varzim",morada:"Rua Serpa Pinto 93 R/C",com:"",bilhetes:""}
+ {d:"2027-02-06",hora:"21h30",formato:"Cineconcerto",sala:"Casa do Artista Amador",local:"Louro, Vila Nova de Famalicão",morada:"Rua Ernesto A. Carvalho",com:[{nome:"Presunto Inocente",ig:"presuntoinocentebanda"},{nome:"Insane Slave",ig:"insane.slave"}],bilhetes:""},
+ {d:"2026-11-21",hora:"17h00",formato:"Cineconcerto",sala:"A Filantrópica",img:"img/filantropica.jpg",local:"Póvoa de Varzim",morada:"R. da Lapa 1",com:[],bilhetes:""},
+ {d:"2026-06-12",hora:"21h30",formato:"Concerto",sala:"O Pátio Café",img:"img/patio.jpg",local:"Vila do Conde",morada:"Praça Varandas do Ave 106",com:[],bilhetes:""},
+ {d:"2026-04-18",hora:"22h00",formato:"Cineconcerto",sala:"Café Schmits",img:"img/schmits.jpg",local:"Póvoa de Varzim",morada:"Rua Serpa Pinto 93 R/C",com:[],bilhetes:""}
 ];
 const links=[
  {nome:"Ouve o álbum",sub:"Spotify · Soundtrack to a Film That Doesn't Exist",url:"https://open.spotify.com/album/0vZX17eXMhuimn2iXnshpU",main:true},
@@ -414,7 +415,7 @@ const hoje=new Date().toISOString().slice(0,10);
 const fut=concertos.filter(x=>x.d>=hoje).sort((a,b)=>a.d.localeCompare(b.d));
 const past=concertos.filter(x=>x.d<hoje).sort((a,b)=>b.d.localeCompare(a.d));
 const gig=(x,p)=>{const[y,m,d]=x.d.split('-');const t=ok(x.bilhetes)&&!p;
- const inner=`<div class="d"><b>${+d}</b><span>${M[+m-1]}${p?' '+y:''}</span></div><div><p class="k lab">${e(x.formato)}${x.hora?' · '+e(x.hora):''}</p><p><b>${e(x.sala)}</b></p>${x.local&&!x.morada?`<small>${e(x.local)}</small>`:''}${x.morada?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.sala+', '+x.morada+', '+x.local)}" target="_blank" rel="noopener">${e(x.morada)}, ${e(x.local)} ›</a>`:''}${x.com?`<small>Com ${e(x.com)}</small>`:''}</div>${t?`<a class="x lab btn" href="${e(x.bilhetes)}" target="_blank" rel="noopener">Bilhetes ›</a>`:'<span></span>'}`;
+ const inner=`<div class="d"><b>${+d}</b><span>${M[+m-1]}${p?' '+y:''}</span></div><div><p class="k lab">${e(x.formato)}${x.hora?' · '+e(x.hora):''}</p><p><b>${e(x.sala)}</b></p>${x.local&&!x.morada?`<small>${e(x.local)}</small>`:''}${x.morada?`<a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.sala+', '+x.morada+', '+x.local)}" target="_blank" rel="noopener">${e(x.morada)}, ${e(x.local)} ›</a>`:''}${x.com&&x.com.length?`<small>Com ${x.com.map(c=>c.ig?`<a class="bnd" href="https://www.instagram.com/${encodeURIComponent(c.ig)}/" target="_blank" rel="noopener">${e(c.nome)}</a>`:e(c.nome)).join(' · ')}</small>`:''}</div>${t?`<a class="x lab btn" href="${e(x.bilhetes)}" target="_blank" rel="noopener">Bilhetes ›</a>`:'<span></span>'}`;
  return `<div class="gig${p?' past':''}">${inner}</div>`};
 const none='<div class="empty">Novas datas em breve. Segue-nos no Instagram para saberes primeiro.</div>';
 $('next').innerHTML=fut.length?gig(fut[0]):none;
