@@ -32,6 +32,7 @@
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,14,.75) 0%,rgba(10,15,14,.25) 55%,transparent 80%),linear-gradient(180deg,rgba(10,15,14,0) 35%,rgba(10,15,14,.6) 70%,var(--bg) 100%)}
 .hero .wrap{width:100%;padding-bottom:clamp(36px,6vw,72px)}
 .hero h1{font-size:clamp(44px,9.5vw,108px);color:#fff6e6;text-shadow:0 0 40px rgba(240,160,64,.3)}
+@media(max-width:760px){.hero{min-height:0;align-items:start;padding-top:55vh}.hero>img{height:66vh;bottom:auto;object-position:57% 70%!important}.hero::before{background:linear-gradient(180deg,rgba(10,15,14,.05) 0%,rgba(10,15,14,0) 30%,rgba(10,15,14,.75) 50%,var(--bg) 64%)}}
 .genre{color:var(--teal2);margin:0 0 14px}
 .log{font-size:clamp(19px,2.5vw,25px);line-height:1.4;max-width:34ch;margin:18px 0 0}
 .log b{color:var(--amber2);font-weight:600}
@@ -163,7 +164,9 @@
 .ticket h2{font-size:clamp(21px,5vw,44px);color:#fff6e6}
 .ticket p{color:var(--mute);margin:12px 0 0}
 .ticket .mail{display:inline-block;margin-top:18px;font:900 clamp(17px,3.4vw,24px)/1.2 Archivo,sans-serif;font-stretch:110%;color:var(--amber2);text-decoration:none;border-bottom:2px solid var(--amber);overflow-wrap:anywhere}
-@media(max-width:560px){.ticket{grid-template-columns:1fr}.tk,.ticket{-webkit-mask:none;mask:none}.ticket .stub{border-left:0;border-top:2px dashed #4a3d28}}
+@media(max-width:560px){.ticket{grid-template-columns:1fr}.ticket .stub{height:170px}
+.tk{-webkit-mask:radial-gradient(circle at 0 calc(100% - 171px),transparent 13px,#000 13.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 171px),transparent 13px,#000 13.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 calc(100% - 171px),transparent 13px,#000 13.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 171px),transparent 13px,#000 13.5px) right/51% 100% no-repeat}
+.ticket{-webkit-mask:radial-gradient(circle at -1px calc(100% - 170px),transparent 14px,#000 14.5px) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 1px) calc(100% - 170px),transparent 14px,#000 14.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at -1px calc(100% - 170px),transparent 14px,#000 14.5px) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 1px) calc(100% - 170px),transparent 14px,#000 14.5px) right/51% 100% no-repeat}.ticket .stub{border-left:0;border-top:2px dashed #4a3d28}}
 </style>
 <section class="box"><div class="wrap">
   <div class="tk"><div class="ticket">

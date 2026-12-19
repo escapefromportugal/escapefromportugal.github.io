@@ -219,6 +219,13 @@ body:not([data-t=inicio]) .hero{display:none}
 .abody{padding:0 18px 18px 96px}
 @media(max-width:600px){.abody{padding-left:18px}}
 
+@media(max-width:760px){
+ .hero{min-height:0;align-items:start;padding-top:50vh}
+ .hero img{height:64vh;bottom:auto;object-position:57% 70%!important}
+ .hero::before{background:linear-gradient(180deg,rgba(10,15,14,.05) 0%,rgba(10,15,14,0) 30%,rgba(10,15,14,.75) 50%,var(--bg) 64%)}
+ .hero .in{padding-top:0}
+}
+
 footer{padding:36px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{width:72px;height:auto;display:block}
