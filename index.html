@@ -318,12 +318,6 @@ footer img{width:72px;height:auto;display:block}
     <p>Já com a Bad Rebellion, o Dragão percebe que o plano nunca foi devolver a identidade portuguesa, mas usar a Z.E. para mandar no país, tal como o Partido Bom. Com os códigos da hacker na mão, sabe que destruir a Z.E. apaga também as últimas memórias de Portugal. Respira fundo e ativa os códigos. O velho mundo cai em silêncio e abre caminho a um futuro desconhecido.</p>
   </div></details>
 
-  <div class="sub">
-    <p class="lab kick">O elenco</p>
-    <h2>Os atores</h2>
-    <p class="intro">Um elenco fixo de atores digitais: em cada álbum ou filme fazem papéis diferentes. Estes são eles fora do ecrã.</p>
-    <div class="chars" id="actors" style="margin-top:22px"></div>
-  </div>
 </div></section>
 
 <section class="band" data-tab="musica"><div class="wrap">
@@ -355,7 +349,13 @@ footer img{width:72px;height:auto;display:block}
         <div><img src="img/banda/anthony-silva.jpg" alt="Anthony Silva" loading="lazy"><p><b>Anthony Silva</b><span>Bateria</span><small>Também monta o filme e dá forma ao universo visual da banda.</small></p></div>
         <div><img src="img/banda/carlos-leite.jpg" alt="Carlos Leite" loading="lazy"><p><b>Carlos Leite</b><span>Guitarra</span><small>Fundador do projeto e a cabeça por trás da composição musical da banda.</small></p></div>
       </div></div>
-      <a class="w2" href="#filme"><p class="lab kick">No ecrã</p><h3>O elenco digital</h3><p>Seis atores que vivem em 2039. Em cada história fazem um papel diferente.</p><div class="mini" id="mini"></div><span class="lab more">Conhecer o elenco ›</span></a>
+      <a class="w2" href="#elenco" onclick="document.getElementById('elenco').scrollIntoView({behavior:'smooth'});return false"><p class="lab kick">No ecrã</p><h3>O elenco digital</h3><p>Seis atores que vivem em 2039. Em cada história fazem um papel diferente.</p><div class="mini" id="mini"></div><span class="lab more">Conhecer o elenco ›</span></a>
+    </div>
+    <div class="sub" id="elenco" style="scroll-margin-top:80px">
+      <p class="lab kick">No ecrã</p>
+      <h2>O elenco digital</h2>
+      <p class="intro">Um elenco fixo de atores digitais: em cada álbum ou filme fazem papéis diferentes. Estes são eles fora do ecrã.</p>
+      <div class="chars" id="actors" style="margin-top:22px"></div>
     </div>
     <div class="retro">
       <img src="img/stills/still-02.jpg" alt="" loading="lazy">
@@ -443,7 +443,8 @@ $('past').innerHTML=past.length?past.map(x=>gig(x,1)).join(''):'<div class="empt
 
 const BG={'Gonçalo Sá':'#eceeef','Leonor Vidal':'#cfcfcd','Vicente Lobo':'#c7c7c6','Henrique Sarmento':'#e1e2e4','Francisco Teles':'#ebebea','Duarte Brandão':'#dcdbd6'};
 const ch=(n,sub,img,body)=>`<details><summary><h3>${e(n)}<small>${sub}</small></h3><span aria-hidden="true">+</span></summary><div class="cbody"><div class="ph"><img src="${e(img)}" alt="${e(n)}" loading="lazy"></div><div>${body}</div></div></details>`;
-$('chars').innerHTML=DATA.chars.map(c=>ch(c.n,'Interpretado por '+e(c.a),c.img,`<p>${e(c.d)}</p>`)).join('');
+const AC=n=>DATA.actors.find(a=>a.a===n);
+$('chars').innerHTML=DATA.chars.map(c=>{const a=AC(c.a);return `<details class="act"><summary>${a?`<span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span>`:''}<h3>${e(c.n)}<small>Interpretado por <em>${e(c.a)}</em></small></h3><span aria-hidden="true">+</span></summary><div class="cbody"><div class="ph"><img src="${e(c.img)}" alt="${e(c.n)}" loading="lazy"></div><div><p>${e(c.d)}</p></div></div></details>`}).join('');
 $('actors').innerHTML=DATA.actors.map(a=>`<details class="act"><summary><span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span><h3>${e(a.a)}<small>como <em>${e(a.p)}</em></small></h3><span aria-hidden="true">+</span></summary><div class="abody"><dl class="afields">${a.f.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl></div></details>`).join('');
 
 const st=[1,2,3,4,5,6,7,8,9,10].map(i=>`<figure class="fr"><img src="img/stills/still-${String(i).padStart(2,'0')}.jpg" alt="Fotograma ${i} do filme" loading="lazy"></figure>`).join('');
