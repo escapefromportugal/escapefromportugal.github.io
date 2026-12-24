@@ -230,6 +230,7 @@ body:not([data-t=inicio]) .hero{display:none}
 .mem>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
 .mem img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block}
 .mem p{margin:0;color:var(--ink)}.mem b{display:block;font:800 18px/1.15 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
+.w2 .chars summary h3{font:800 18px/1.15 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;color:var(--ink);letter-spacing:0}.w2 .chars summary{padding:10px 14px;min-height:0}.w2 .av{width:56px;height:56px}
 .mem span{display:block;color:var(--amber2);font-size:14px}.mem small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
 
 footer{padding:36px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -349,13 +350,7 @@ footer img{width:72px;height:auto;display:block}
         <div><img src="img/banda/anthony-silva.jpg" alt="Anthony Silva" loading="lazy"><p><b>Anthony Silva</b><span>Bateria</span><small>Também monta o filme e dá forma ao universo visual da banda.</small></p></div>
         <div><img src="img/banda/carlos-leite.jpg" alt="Carlos Leite" loading="lazy"><p><b>Carlos Leite</b><span>Guitarra</span><small>Fundador do projeto e a cabeça por trás da composição musical da banda.</small></p></div>
       </div></div>
-      <a class="w2" href="#elenco" onclick="document.getElementById('elenco').scrollIntoView({behavior:'smooth'});return false"><p class="lab kick">No ecrã</p><h3>O elenco digital</h3><p>Seis atores que vivem em 2039. Em cada história fazem um papel diferente.</p><div class="mini" id="mini"></div><span class="lab more">Conhecer o elenco ›</span></a>
-    </div>
-    <div class="sub" id="elenco" style="scroll-margin-top:80px">
-      <p class="lab kick">No ecrã</p>
-      <h2>O elenco digital</h2>
-      <p class="intro">Um elenco fixo de atores digitais: em cada álbum ou filme fazem papéis diferentes. Estes são eles fora do ecrã.</p>
-      <div class="chars" id="actors" style="margin-top:22px"></div>
+      <div class="w2"><p class="lab kick">No ecrã</p><h3>O elenco digital</h3><p>Seis atores que vivem em 2039. Em cada história fazem um papel diferente.</p><div class="chars" id="actors" style="margin-top:18px"></div></div>
     </div>
     <div class="retro">
       <img src="img/stills/still-02.jpg" alt="" loading="lazy">
@@ -445,7 +440,7 @@ const BG={'Gonçalo Sá':'#eceeef','Leonor Vidal':'#cfcfcd','Vicente Lobo':'#c7c
 const ch=(n,sub,img,body)=>`<details><summary><h3>${e(n)}<small>${sub}</small></h3><span aria-hidden="true">+</span></summary><div class="cbody"><div class="ph"><img src="${e(img)}" alt="${e(n)}" loading="lazy"></div><div>${body}</div></div></details>`;
 const AC=n=>DATA.actors.find(a=>a.a===n);
 $('chars').innerHTML=DATA.chars.map(c=>{const a=AC(c.a);return `<details class="act"><summary>${a?`<span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span>`:''}<h3>${e(c.n)}<small>Interpretado por <em>${e(c.a)}</em></small></h3><span aria-hidden="true">+</span></summary><div class="cbody"><div class="ph"><img src="${e(c.img)}" alt="${e(c.n)}" loading="lazy"></div><div><p>${e(c.d)}</p></div></div></details>`}).join('');
-$('actors').innerHTML=DATA.actors.map(a=>`<details class="act"><summary><span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span><h3>${e(a.a)}<small>como <em>${e(a.p)}</em></small></h3><span aria-hidden="true">+</span></summary><div class="abody"><dl class="afields">${a.f.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl></div></details>`).join('');
+$('actors').innerHTML=DATA.actors.map(a=>`<details class="act"><summary><span class="av" style="background:${BG[a.a]||'#e4e4e2'}"><img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy"></span><h3>${e(a.a)}</h3><span aria-hidden="true">+</span></summary><div class="abody"><dl class="afields">${a.f.map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl></div></details>`).join('');
 
 const st=[1,2,3,4,5,6,7,8,9,10].map(i=>`<figure class="fr"><img src="img/stills/still-${String(i).padStart(2,'0')}.jpg" alt="Fotograma ${i} do filme" loading="lazy"></figure>`).join('');
 $('gal').innerHTML=st;
@@ -456,7 +451,7 @@ $('lks').innerHTML=links.map(l=>{const on=ok(l.url);return `<a class="lk${l.main
 $('mail').innerHTML=`<a class="mail" href="mailto:${e(email)}"><b>Escreve-nos</b><span>${e(email)}</span></a>`;
 $('contratar').innerHTML=`<a class="btn fill" href="mailto:${e(email)}?subject=${encodeURIComponent('Concerto Escape From Portugal')}">Escreve-nos</a><a class="btn" href="salas/">Dossier para salas</a><span style="align-self:center;color:var(--mute)">${e(email)}</span>`;
 
-$('mini').innerHTML=DATA.actors.map(a=>`<img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy" style="background:${BG[a.a]||'#e4e4e2'}">`).join('');
+if($('mini'))$('mini').innerHTML=DATA.actors.map(a=>`<img src="${e(a.img)}" alt="${e(a.a)}" loading="lazy" style="background:${BG[a.a]||'#e4e4e2'}">`).join('');
 $('venues').innerHTML=past.map(x=>{const[y,m,d]=x.d.split('-');return `<figure class="vn">${x.img?`<img src="${e(x.img)}" alt="" loading="lazy">`:''}<figcaption><b>${e(x.sala)}</b><span>${e(x.local)} · ${M[+m-1]} ${y}</span><span class="lab">${e(x.formato)}</span></figcaption></figure>`}).join('');
 
 const tabs=[...document.querySelectorAll('section[data-tab]')];
